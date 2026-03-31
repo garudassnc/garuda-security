@@ -85,6 +85,22 @@ export default function Contact() {
     setError("");
 
     try {
+      // Verify environment variables are loaded
+      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+      if (!serviceId || !templateId || !publicKey) {
+        console.error("EmailJS Configuration Error:", {
+          serviceId: serviceId ? "✓ Loaded" : "✗ Missing",
+          templateId: templateId ? "✓ Loaded" : "✗ Missing",
+          publicKey: publicKey ? "✓ Loaded" : "✗ Missing",
+        });
+        setError("Configuration error. Please contact support.");
+        setLoading(false);
+        return;
+      }
+
       // Send email using EmailJS
       const emailParams = {
         to_email: "garudassnc@gmail.com",
@@ -97,12 +113,22 @@ export default function Contact() {
         reply_to: formData.email,
       };
 
-      // Send using EmailJS
+      console.log("Sending EmailJS request with params:", {
+        service: serviceId,
+        template: templateId,
+        hasPublicKey: !!publicKey,
+        params: emailParams,
+      });
+
+      // Send using EmailJS with explicit public key parameter
       const response = await emailjs.send(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-        emailParams
+        serviceId,
+        templateId,
+        emailParams,
+        publicKey
       );
+
+      console.log("EmailJS Response:", response);
 
       if (response.status === 200) {
         setSent(true);
@@ -115,7 +141,24 @@ export default function Contact() {
         setTimeout(() => setSent(false), 5000);
       }
     } catch (err) {
-      setError("Failed to send message. Please try again or contact us directly.");
+      console.error("EmailJS Error Details:", {
+        message: err.message,
+        status: err.status,
+        text: err.text,
+        fullError: err,
+      });
+      
+      // Provide specific error message based on error type
+      let errorMsg = "Failed to send message. Please try again or contact us directly.";
+      if (err.status === 401 || err.status === 403) {
+        errorMsg = "Authentication failed. Please check your EmailJS configuration.";
+      } else if (err.status === 400) {
+        errorMsg = "Invalid request. Please check the form data and try again.";
+      } else if (err.message && err.message.includes("Failed to fetch")) {
+        errorMsg = "Network error. Please check your connection and try again.";
+      }
+      
+      setError(errorMsg);
     } finally {
       setLoading(false);
     }

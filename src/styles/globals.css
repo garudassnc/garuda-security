@@ -216,25 +216,9 @@ body {
   align-items: center;
   overflow: hidden;
 }
-.hero-bg-image {
-  position: absolute; inset: 0;
-  background-image: url('/logo.png');
-  background-size: contain;
-  background-position: center;
-  background-repeat: no-repeat;
-  opacity: 0.08;
-  filter: brightness(1.2);
-}
 .hero-overlay {
   position: absolute; inset: 0;
   background: none;
-}
-.hero-pattern {
-  position: absolute; inset: 0;
-  opacity: 0.06;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath d='M50 5 L75 20 L75 50 Q75 75 50 90 Q25 75 25 50 L25 20 Z' fill='none' stroke='%23D4AF37' stroke-width='1'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 100px 100px;
 }
 .hero-gold-line {
   position: absolute;
@@ -551,8 +535,8 @@ body {
 
 .service-modal-description {
   font-family: 'Inter', sans-serif;
-  font-size: 15px;
-  line-height: 1.8;
+  font-size: 16px;
+  line-height: 1.7;
   color: rgba(255, 255, 255, 0.75);
   margin: 0;
   text-align: left;
@@ -594,10 +578,10 @@ body {
 
 .service-modal-bullet-point {
   font-family: 'Inter', sans-serif;
-  font-size: 15px;
-  line-height: 1.8;
+  font-size: 16px;
+  line-height: 1.7;
   color: rgba(255, 255, 255, 0.75);
-  margin: 0 0 12px 0;
+  margin: 0 0 16px 0;
   padding-left: 24px;
   position: relative;
   letter-spacing: 0.3px;
@@ -776,8 +760,8 @@ body {
 
 .tech-modal-description {
   font-family: 'Inter', sans-serif;
-  font-size: 15px;
-  line-height: 1.8;
+  font-size: 16px;
+  line-height: 1.7;
   color: rgba(255, 255, 255, 0.75);
   margin: 0;
   text-align: left;
@@ -915,8 +899,8 @@ body {
 
 .industry-modal-description {
   font-family: 'Inter', sans-serif;
-  font-size: 15px;
-  line-height: 1.8;
+  font-size: 16px;
+  line-height: 1.7;
   color: rgba(255, 255, 255, 0.75);
   margin: 0;
   text-align: left;
@@ -1873,9 +1857,6 @@ select.contact-input option  { background: #1a1a1a; }
 @media (max-width: 768px) {
   .hide-mobile  { display: none  !important; }
   .show-mobile  { display: flex  !important; }
-  .hero-bg-image {
-    opacity: 0.1;
-  }
   
   /* Responsive padding/spacing */
   section {
@@ -1975,7 +1956,7 @@ select.contact-input option  { background: #1a1a1a; }
   pointer-events: none;
   z-index: 5;
   overflow: hidden;
-  opacity: 0.08;
+  opacity: 0.11;
 }
 
 .watermark-image {
@@ -1983,7 +1964,7 @@ select.contact-input option  { background: #1a1a1a; }
   height: 100%;
   object-fit: contain;
   object-position: center;
-  filter: blur(1.5px) brightness(1.08) drop-shadow(0 0 15px rgba(212,175,55,0.02));
+  filter: brightness(1.08);
   user-select: none;
   -webkit-user-drag: none;
 }
@@ -1991,7 +1972,7 @@ select.contact-input option  { background: #1a1a1a; }
 /* Responsive watermark opacity for mobile */
 @media (max-width: 768px) {
   .global-watermark {
-    opacity: 0.05;
+    opacity: 0.08;
   }
 }
 
@@ -2355,7 +2336,7 @@ select.contact-input option  { background: #1a1a1a; }
 
 .leadership-modal-title {
   font-family: 'Poppins', sans-serif;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
   color: rgba(212, 175, 55);
   margin: 0 0 8px 0;
@@ -2374,7 +2355,7 @@ select.contact-input option  { background: #1a1a1a; }
 
 .leadership-modal-role {
   font-family: 'Inter', sans-serif;
-  font-size: 14px;
+  font-size: 16px;
   color: rgba(255, 255, 255, 0.65);
   margin: 0;
   letter-spacing: 0.5px;
@@ -2398,10 +2379,10 @@ select.contact-input option  { background: #1a1a1a; }
 /* Section Heading */
 .leadership-section-heading {
   font-family: 'Poppins', sans-serif;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 700;
   color: rgba(212, 175, 55);
-  margin: 0 0 18px 0;
+  margin: 0 0 20px 0;
   letter-spacing: 0.5px;
   text-transform: uppercase;
   padding-bottom: 12px;
@@ -2421,10 +2402,10 @@ select.contact-input option  { background: #1a1a1a; }
 /* Subsection Heading */
 .leadership-subsection-heading {
   font-family: 'Poppins', sans-serif;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   color: white;
-  margin: 0 0 4px 0;
+  margin: 0 0 6px 0;
   letter-spacing: -0.3px;
 }
 
@@ -2448,10 +2429,10 @@ select.contact-input option  { background: #1a1a1a; }
 
 .leadership-bullet-point {
   font-family: 'Inter', sans-serif;
-  font-size: 14px;
-  line-height: 1.8;
+  font-size: 16px;
+  line-height: 1.7;
   color: rgba(255, 255, 255, 0.75);
-  margin: 0 0 10px 0;
+  margin: 0 0 14px 0;
   padding-left: 24px;
   position: relative;
   letter-spacing: 0.2px;
@@ -2589,16 +2570,16 @@ select.contact-input option  { background: #1a1a1a; }
   }
   
   .leadership-modal-title {
-    font-size: 16px;
+    font-size: 18px;
   }
-  
+
   .leadership-modal-name {
     font-size: 22px;
     margin-bottom: 6px;
   }
-  
+
   .leadership-modal-role {
-    font-size: 13px;
+    font-size: 14px;
   }
   
   .leadership-modal-header {
@@ -2611,20 +2592,20 @@ select.contact-input option  { background: #1a1a1a; }
   }
   
   .leadership-section-heading {
-    font-size: 14px;
-    margin-bottom: 12px;
+    font-size: 16px;
+    margin-bottom: 14px;
     padding-bottom: 10px;
   }
-  
+
   .leadership-subsection-heading {
-    font-size: 13px;
-    margin-bottom: 3px;
+    font-size: 15px;
+    margin-bottom: 4px;
   }
-  
+
   .leadership-bullet-point {
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.7;
-    margin-bottom: 9px;
+    margin-bottom: 12px;
   }
   
   .leadership-card-content {

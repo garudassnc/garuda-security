@@ -17,8 +17,8 @@ export default function GlobalWatermark() {
         src="/logo.png"
         alt=""
         className="watermark-image"
-        loading="lazy"
-        decoding="async"
+        loading="eager"
+        decoding="sync"
       />
     </div>
   );

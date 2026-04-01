@@ -5,9 +5,7 @@ export default function Hero() {
   return (
     <section id="home" className="hero-section">
       {/* Background layers — kept as custom CSS classes (unchanged) */}
-      <div className="hero-bg-image" />
       <div className="hero-overlay" />
-      <div className="hero-pattern" />
       <div className="hero-gold-line" />
 
       {/* Content */}

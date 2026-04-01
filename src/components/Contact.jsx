@@ -4,9 +4,6 @@ import { GOLD, BLACK, COMPANY } from "../data/constants";
 import { PhoneIcon, MailIcon, MapPinIcon, SendIcon } from "./Icons";
 import { SERVICE_OPTIONS } from "../data/siteData";
 
-// Initialize EmailJS with environment variable
-emailjs.init(import.meta.env.VITE_EMAILJS_PUBLIC_KEY);
-
 // ── Contact info row ──────────────────────────────────────────────────────────
 function InfoRow({ icon, label, value }) {
   return (
@@ -104,13 +101,13 @@ export default function Contact() {
       // Send email using EmailJS
       const emailParams = {
         to_email: "garudassnc@gmail.com",
-        name: formData.name,
-        email: formData.email,
-        phone: formData.phone,
+        name: formData.name || "N/A",
+        email: formData.email || "N/A",
+        phone: formData.phone || "N/A",
         organization: formData.org || "Not specified",
-        service_type: formData.service,
-        message: formData.message,
-        reply_to: formData.email,
+        service_type: formData.service || "General Inquiry",
+        message: formData.message || "No message",
+        reply_to: formData.email || "noreply@example.com",
       };
 
       console.log("Sending EmailJS request with params:", {
@@ -141,23 +138,20 @@ export default function Contact() {
         setTimeout(() => setSent(false), 5000);
       }
     } catch (err) {
-      console.error("EmailJS Error Details:", {
-        message: err.message,
-        status: err.status,
-        text: err.text,
-        fullError: err,
-      });
-      
-      // Provide specific error message based on error type
-      let errorMsg = "Failed to send message. Please try again or contact us directly.";
-      if (err.status === 401 || err.status === 403) {
-        errorMsg = "Authentication failed. Please check your EmailJS configuration.";
-      } else if (err.status === 400) {
-        errorMsg = "Invalid request. Please check the form data and try again.";
-      } else if (err.message && err.message.includes("Failed to fetch")) {
-        errorMsg = "Network error. Please check your connection and try again.";
+      console.error("EmailJS FULL ERROR:", err);
+
+      let errorMsg = "Failed to send message. Please try again.";
+
+      if (err?.status === 400) {
+        errorMsg = "Bad request - Template variables mismatch.";
+      } else if (err?.status === 401) {
+        errorMsg = "Unauthorized - Check Public Key.";
+      } else if (err?.status === 403) {
+        errorMsg = "Forbidden - Service or template issue.";
+      } else if (err?.text) {
+        errorMsg = err.text;
       }
-      
+
       setError(errorMsg);
     } finally {
       setLoading(false);

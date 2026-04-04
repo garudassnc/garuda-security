@@ -87,10 +87,10 @@ function CapabilityCard({ image, iconKey, title, desc, bulletPoints, fullDesc, d
       <div className="icon-circle">
         <Icon name={iconKey} size={22} />
       </div>
-      <div className="font-condensed font-bold text-lg mb-2" style={{ letterSpacing: 0.5 }}>
+      <div className="font-condensed font-bold text-base sm:text-lg mb-2" style={{ letterSpacing: 0.5 }}>
         {title}
       </div>
-      <p className="text-sm leading-relaxed" style={{ color: "rgba(255,255,255,0.5)" }}>
+      <p className="text-xs sm:text-sm leading-relaxed break-words w-full px-1" style={{ color: "rgba(255,255,255,0.5)" }}>
         {desc}
       </p>
       <div className="service-card-hover-hint">Click to learn more</div>
@@ -109,7 +109,7 @@ function SectionHeader({ label, title, subtitle }) {
         dangerouslySetInnerHTML={{ __html: title }}
       />
       {subtitle && (
-        <p className="reveal mt-3 text-sm" style={{ color: "rgba(255,255,255,0.45)" }}>
+        <p className="reveal mt-3 text-xs sm:text-sm" style={{ color: "rgba(255,255,255,0.45)" }}>
           {subtitle}
         </p>
       )}
@@ -198,8 +198,8 @@ export default function Services() {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-            gap: 4,
+            gridTemplateColumns: "repeat(auto-fit, minmax(clamp(150px, 80vw, 180px), 1fr))",
+            gap: "clamp(8px, 2vw, 16px)",
           }}
         >
           {CAPABILITY_CARDS.map((c, i) => (

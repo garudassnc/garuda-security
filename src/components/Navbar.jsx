@@ -86,7 +86,7 @@ export default function Navbar() {
         style={{
           position: "fixed", inset: 0,
           background: "rgba(0,0,0,0.6)",
-          zIndex: 998,
+          zIndex: 40,
           opacity: menuOpen ? 1 : 0,
           pointerEvents: menuOpen ? "auto" : "none",
           transition: "opacity 0.3s",
@@ -96,9 +96,13 @@ export default function Navbar() {
       {/* ── Mobile slide-in menu ────────────────────────────────────────── */}
       <div className={`mobile-menu ${menuOpen ? "open" : ""}`}>
         <button
-          onClick={closeMenu}
-          className="absolute top-6 right-6 bg-transparent border-none cursor-pointer"
+          onClick={(e) => {
+            e.stopPropagation();
+            closeMenu();
+          }}
+          className="mobile-menu-close"
           aria-label="Close navigation menu"
+          type="button"
         >
           <XIcon />
         </button>
@@ -109,7 +113,7 @@ export default function Navbar() {
               key={link}
               href={`#${link.toLowerCase()}`}
               onClick={closeMenu}
-              className="font-condensed text-xl font-semibold uppercase no-underline"
+              className="font-condensed text-base sm:text-xl font-semibold uppercase no-underline break-words"
               style={{
                 letterSpacing: 3,
                 color: link === "Contact" ? GOLD : "rgba(255,255,255,0.85)",

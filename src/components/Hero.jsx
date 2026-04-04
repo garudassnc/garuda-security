@@ -91,19 +91,6 @@ export default function Hero() {
           </div>
         </div>
       </div>
-
-      {/* Scroll indicator */}
-      <div className="scroll-indicator animate-fadeIn delay-800">
-        <div className="scroll-mouse">
-          <div className="scroll-dot" />
-        </div>
-        <span
-          className="font-condensed uppercase"
-          style={{ fontSize: 10, letterSpacing: 2, color: "rgba(255,255,255,0.4)" }}
-        >
-          Scroll
-        </span>
-      </div>
     </section>
   );
 }

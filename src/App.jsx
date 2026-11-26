@@ -9,6 +9,7 @@ import Services          from "./components/Services";
 import Technology        from "./components/Technology";
 import About             from "./components/About";
 import Industries        from "./components/Industries";
+import VideoSection      from "./components/VideoSection";
 import Recruitment      from "./components/Recruitment";
 import Contact           from "./components/Contact";
 import LocationMap      from "./components/LocationMap";
@@ -32,6 +33,7 @@ export default function App() {
         <Services />
         <Technology />
         <Industries />
+        <VideoSection />
         <About />
         <Recruitment />
         <Contact />

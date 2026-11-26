@@ -1,13 +1,36 @@
 import { GOLD, BLACK } from "../data/constants";
 import { Icon } from "./Icons";
-import { PERSONNEL_SERVICES, CAPABILITY_CARDS } from "../data/siteData";
-import { useRef, useState } from "react";
+import { PERSONNEL_SERVICES, ALBUM_PHOTOS, CAPABILITY_CARDS } from "../data/siteData";
+import { useEffect, useRef, useState } from "react";
 
 // ── Personnel Photo Card ──────────────────────────────────────────────────────
-function PersonnelCard({ img, title, desc, iconKey, delay }) {
+function PersonnelCard({ img, title, desc, iconKey, delay, loading = "lazy", onOpen }) {
+  const [imageFailed, setImageFailed] = useState(false);
+
   return (
-    <div className="personnel-card reveal" style={{ transitionDelay: `${delay}s` }}>
-      <img src={img} alt={title} />
+    <div
+      className="personnel-card reveal"
+      style={{ transitionDelay: `${delay}s` }}
+      onClick={onOpen}
+      role={onOpen ? "button" : undefined}
+      tabIndex={onOpen ? 0 : undefined}
+      onKeyDown={onOpen ? (event) => {
+        if (event.key === "Enter" || event.key === " ") onOpen();
+      } : undefined}
+    >
+      {imageFailed ? (
+        <div className="personnel-placeholder" role="img" aria-label="Photo unavailable">
+          <Icon name="shield" size={44} />
+          <span>Add Photo</span>
+        </div>
+      ) : (
+        <img
+          src={img}
+          alt={title}
+          loading={loading}
+          onError={() => setImageFailed(true)}
+        />
+      )}
       <div className="personnel-overlay">
         <div style={{ color: GOLD, marginBottom: 6 }}>
           <Icon name={iconKey} size={22} />
@@ -19,6 +42,91 @@ function PersonnelCard({ img, title, desc, iconKey, delay }) {
         <p className="text-sm mt-2" style={{ color: "rgba(255,255,255,0.65)" }}>
           {desc}
         </p>
+      </div>
+    </div>
+  );
+}
+
+// ── Album Photo Card & Lightbox ───────────────────────────────────────────────
+function AlbumPhotoCard({ photo, index, delay, onOpen }) {
+  const [imageFailed, setImageFailed] = useState(false);
+
+  return (
+    <div
+      className="personnel-card reveal"
+      style={{ transitionDelay: `${delay}s` }}
+      role="button"
+      tabIndex={0}
+      onClick={() => onOpen(index)}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") onOpen(index);
+      }}
+    >
+      {imageFailed ? (
+        <div className="personnel-placeholder" role="img" aria-label="Photo unavailable">
+          <Icon name="shield" size={44} />
+          <span>Add Photo</span>
+        </div>
+      ) : (
+        <img
+          src={photo.img}
+          alt={`Security Guard - ${photo.id}`}
+          loading="lazy"
+          onError={() => setImageFailed(true)}
+        />
+      )}
+      <div className="personnel-overlay">
+        <div style={{ color: GOLD, marginBottom: 6 }}>
+          <Icon name="shield" size={22} />
+        </div>
+        <div className="font-condensed font-bold text-xl" style={{ letterSpacing: 1 }}>
+          {photo.title}
+        </div>
+        <div className="personnel-accent" />
+        <p className="text-sm mt-2" style={{ color: "rgba(255,255,255,0.65)" }}>
+          {photo.desc}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function AlbumLightbox({ photos, activeIndex, onClose, onPrevious, onNext }) {
+  if (activeIndex === null) return null;
+
+  const photo = photos[activeIndex];
+
+  return (
+    <div
+      className="album-lightbox-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Security guard photo"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <div className="album-lightbox">
+        <button className="album-lightbox-close" onClick={onClose} aria-label="Close photo">
+          ✕
+        </button>
+        <button className="album-lightbox-arrow album-lightbox-prev" onClick={onPrevious} aria-label="Previous photo">
+          &#8249;
+        </button>
+        <img key={photo.id} src={photo.img} alt={`${photo.title} ${activeIndex + 1}`} onError={(event) => {
+          event.currentTarget.style.display = "none";
+          event.currentTarget.nextElementSibling?.classList.add("album-lightbox-fallback-visible");
+        }} />
+        <div className="album-lightbox-fallback">
+          <Icon name="shield" size={58} />
+          <span>Add Photo</span>
+        </div>
+        <button className="album-lightbox-arrow album-lightbox-next" onClick={onNext} aria-label="Next photo">
+          &#8250;
+        </button>
+        <div className="album-lightbox-counter">
+          {activeIndex + 1} / {photos.length}
+        </div>
       </div>
     </div>
   );
@@ -99,9 +207,9 @@ function CapabilityCard({ image, iconKey, title, desc, bulletPoints, fullDesc, d
 }
 
 // ── Section Header ────────────────────────────────────────────────────────────
-function SectionHeader({ label, title, subtitle }) {
+function SectionHeader({ label, title, subtitle, style }) {
   return (
-    <div className="text-center mb-16">
+    <div className="text-center mb-16" style={style}>
       <div className="section-label reveal justify-center">{label}</div>
       <h2
         className="reveal font-serif-garuda font-bold"
@@ -121,6 +229,34 @@ function SectionHeader({ label, title, subtitle }) {
 export default function Services() {
   const scrollContainerRef = useRef(null);
   const [selectedService, setSelectedService] = useState(null);
+  const [activePhotoIndex, setActivePhotoIndex] = useState(null);
+
+  useEffect(() => {
+    if (activePhotoIndex === null) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setActivePhotoIndex(null);
+      if (event.key === "ArrowLeft") {
+        setActivePhotoIndex((current) => (
+          current === null ? null : (current - 1 + ALBUM_PHOTOS.length) % ALBUM_PHOTOS.length
+        ));
+      }
+      if (event.key === "ArrowRight") {
+        setActivePhotoIndex((current) => (
+          current === null ? null : (current + 1) % ALBUM_PHOTOS.length
+        ));
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [activePhotoIndex]);
 
   const scroll = (direction) => {
     if (scrollContainerRef.current) {
@@ -174,6 +310,15 @@ export default function Services() {
             {PERSONNEL_SERVICES.map((p, i) => (
               <PersonnelCard key={p.title} {...p} delay={i * 0.1} />
             ))}
+            {ALBUM_PHOTOS.map((photo, i) => (
+              <AlbumPhotoCard
+                key={photo.id}
+                photo={photo}
+                index={i}
+                delay={(PERSONNEL_SERVICES.length + i) * 0.1}
+                onOpen={setActivePhotoIndex}
+              />
+            ))}
           </div>
 
           <button
@@ -187,11 +332,24 @@ export default function Services() {
           </button>
         </div>
 
+        <AlbumLightbox
+          photos={ALBUM_PHOTOS}
+          activeIndex={activePhotoIndex}
+          onClose={() => setActivePhotoIndex(null)}
+          onPrevious={() => setActivePhotoIndex((current) => (
+            (current - 1 + ALBUM_PHOTOS.length) % ALBUM_PHOTOS.length
+          ))}
+          onNext={() => setActivePhotoIndex((current) => (
+            (current + 1) % ALBUM_PHOTOS.length
+          ))}
+        />
+
         {/* Our Capabilities */}
         <SectionHeader
           label={<span style={{ fontSize: 16 }}>What We Offer</span>}
           title='Our <span class="gold-text">Specializations</span>'
           subtitle="Comprehensive security solutions tailored for modern threats"
+          style={{ marginTop: 48 }}
         />
 
         <div className="section-label reveal mb-7" style={{ fontSize: 16 }}>Security Personnel Services</div>

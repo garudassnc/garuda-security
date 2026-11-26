@@ -18,3 +18,10 @@ export const COMPANY = {
 
 // ── Logo path (place Garuda_Final_Logo.png in /public as logo.png) ────────────
 export const LOGO_URL = "/logo.png";
+
+// ── Company introduction video ───────────────────────────────────────────────
+export const VIDEO = {
+  src: "/videos/garuda-intro.mp4",
+  poster: "/video-poster.jpg",
+  title: "Garuda Security Services - Company Introduction",
+};

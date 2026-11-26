@@ -271,37 +271,13 @@ export default function About() {
                     <span className="gold-text">Company</span> Profile
                   </h3>
                   <p className="company-profile-subtitle">
-                    View or download our complete company profile
+                    View our complete company profile
                   </p>
                 </div>
               </div>
 
               {/* Action Buttons */}
               <div className="company-profile-buttons">
-                {/* Download Button */}
-                <a
-                  href="/company-profile.pdf"
-                  download="Garuda-Security-Company-Profile.pdf"
-                  className="company-profile-btn-download"
-                  title="Download Company Profile PDF"
-                >
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="7 10 12 15 17 10" />
-                    <line x1="12" y1="15" x2="12" y2="3" />
-                  </svg>
-                  <span>Download</span>
-                </a>
-
                 {/* Open in New Tab Button */}
                 <button
                   className="company-profile-btn-open"

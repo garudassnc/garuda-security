@@ -127,7 +127,7 @@ export const LEADERSHIP = [
 export const PERSONNEL_SERVICES = [
   {
     img:     "/supervisor.png",
-    title:   "Supervisor",
+    title:   "Security Guard",
     desc:    "Senior security leadership with strategic oversight and command authority",
     iconKey: "shield",
   },
@@ -155,6 +155,29 @@ export const PERSONNEL_SERVICES = [
     desc:    "Expert crowd management and event security for high-profile occasions",
     iconKey: "users",
   },
+];
+
+// ── Security Personnel Photo Album ────────────────────────────────────────────
+export const ALBUM_PHOTOS = [
+  { id: "guard-01", img: "/gallery/guard-01.jpeg", title: "Security Guard", desc: "Maintaining vigilant perimeter protection" },
+  { id: "guard-02", img: "/gallery/guard-02.jpeg", title: "Security Guard", desc: "Prepared for every assigned duty" },
+  { id: "guard-03", img: "/gallery/guard-03.jpeg", title: "Security Guard", desc: "Professional presence on active patrol" },
+  { id: "guard-04", img: "/gallery/guard-04.jpeg", title: "Security Guard", desc: "Focused monitoring of the secured site" },
+  { id: "guard-05", img: "/gallery/guard-05.jpeg", title: "Security Guard", desc: "Ready to respond with discipline" },
+  { id: "guard-06", img: "/gallery/guard-06.jpeg", title: "Security Guard", desc: "Ensuring safe access control" },
+  { id: "guard-07", img: "/gallery/guard-07.jpeg", title: "Security Guard", desc: "On duty with alertness and integrity" },
+  { id: "guard-08", img: "/gallery/guard-08.jpeg", title: "Security Guard", desc: "Supporting secure facility operations" },
+  { id: "guard-09", img: "/gallery/guard-09.jpeg", title: "Security Guard", desc: "Executive detail and site protection" },
+  { id: "guard-10", img: "/gallery/guard-10.jpeg", title: "Security Guard", desc: "Providing calm and reliable coverage" },
+  { id: "guard-11", img: "/gallery/guard-11.jpeg", title: "Security Guard", desc: "Commanding a visible security presence" },
+  { id: "guard-12", img: "/gallery/guard-12.jpeg", title: "Security Guard", desc: "Conducting disciplined routine checks" },
+  { id: "guard-13", img: "/gallery/guard-13.jpeg", title: "Security Guard", desc: "Safeguarding people and property" },
+  { id: "guard-14", img: "/gallery/guard-14.jpeg", title: "Security Guard", desc: "Standing watch with unwavering focus" },
+  { id: "guard-15", img: "/gallery/guard-15.jpeg", title: "Security Guard", desc: "Coordinating effective shift coverage" },
+  { id: "guard-16", img: "/gallery/guard-16.jpeg", title: "Security Guard", desc: "Protecting high-priority locations" },
+  { id: "guard-17", img: "/gallery/guard-17.jpeg", title: "Security Guard", desc: "Delivering prompt and professional action" },
+  { id: "guard-18", img: "/gallery/guard-18.jpeg", title: "Security Guard", desc: "Maintaining safety at every checkpoint" },
+  { id: "guard-19", img: "/gallery/guard-19.jpeg", title: "Security Guard", desc: "Committed to protection in action" },
 ];
 
 // ── Capability Cards (grid) ───────────────────────────────────────────────────

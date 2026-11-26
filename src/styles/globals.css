@@ -1316,7 +1316,7 @@ body {
   display: flex;
   align-items: center;
   gap: 24px;
-  margin-bottom: 100px;
+  margin-bottom: 24px;
 }
 
 /* Hide scrollbar while maintaining scrollability */
@@ -1491,6 +1491,162 @@ body {
   margin-top: 8px;
 }
 
+.personnel-placeholder {
+  width: 100%;
+  height: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--gold);
+  background:
+    radial-gradient(circle at 50% 38%, rgba(212, 175, 55, 0.08), transparent 35%),
+    linear-gradient(145deg, #151515, #090909);
+  border: 1px solid rgba(212, 175, 55, 0.12);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.album-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  background: rgba(0, 0, 0, 0.94);
+  backdrop-filter: blur(8px);
+}
+
+.album-lightbox {
+  position: relative;
+  width: min(92vw, 780px);
+  height: min(88vh, 820px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.album-lightbox img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 6px;
+  background: #090909;
+}
+
+.album-lightbox-fallback {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--gold);
+  background: linear-gradient(145deg, #151515, #090909);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.album-lightbox-fallback.album-lightbox-fallback-visible {
+  display: flex;
+}
+
+.album-lightbox-close,
+.album-lightbox-arrow {
+  position: absolute;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  border-radius: 50%;
+  background: rgba(11, 11, 11, 0.92);
+  color: var(--gold);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.album-lightbox-close:hover,
+.album-lightbox-arrow:hover {
+  background: var(--gold);
+  color: #0b0b0b;
+}
+
+.album-lightbox-close {
+  top: -54px;
+  right: 0;
+  font-size: 16px;
+}
+
+.album-lightbox-arrow {
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 32px;
+  line-height: 1;
+}
+
+.album-lightbox-prev {
+  left: -58px;
+}
+
+.album-lightbox-next {
+  right: -58px;
+}
+
+.album-lightbox-counter {
+  position: absolute;
+  bottom: -36px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.72);
+  font-family: "Barlow Condensed", sans-serif;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .album-lightbox-backdrop {
+    padding: 16px;
+  }
+
+  .album-lightbox {
+    width: 100%;
+    height: 78vh;
+  }
+
+  .album-lightbox-close {
+    top: -52px;
+  }
+
+  .album-lightbox-arrow {
+    width: 40px;
+    height: 40px;
+  }
+
+  .album-lightbox-prev {
+    left: 8px;
+  }
+
+  .album-lightbox-next {
+    right: 8px;
+  }
+}
+
 /* Responsive personnel cards */
 @media (max-width: 768px) {
   .personnel-card {
@@ -1501,6 +1657,10 @@ body {
   .personnel-card img {
     height: 280px;
     padding: 14px;
+  }
+
+  .personnel-placeholder {
+    height: 280px;
   }
   
   .personnel-overlay {
@@ -1522,6 +1682,10 @@ body {
   .personnel-card img {
     height: 240px;
     padding: 12px;
+  }
+
+  .personnel-placeholder {
+    height: 240px;
   }
   
   .personnel-scroll-wrapper {
@@ -1548,6 +1712,10 @@ body {
   .personnel-card img {
     height: 200px;
     padding: 10px;
+  }
+
+  .personnel-placeholder {
+    height: 200px;
   }
   
   .personnel-scroll-wrapper {
@@ -2908,62 +3076,6 @@ select.contact-input option  { background: #1a1a1a; }
   flex-direction: row;
 }
 
-/* Download Button - Primary Style */
-.company-profile-btn-download {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 12px 28px;
-  background: linear-gradient(135deg, #D4AF37, #F0CF6A);
-  color: #0B0B0B;
-  font-family: 'Poppins', sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-  text-decoration: none;
-  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.3);
-  position: relative;
-  overflow: hidden;
-  white-space: nowrap;
-}
-
-.company-profile-btn-download::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: rgba(255, 255, 255, 0.2);
-  transition: left 0.4s ease;
-}
-
-.company-profile-btn-download:hover {
-  background: linear-gradient(135deg, #F0CF6A, #D4AF37);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 40px rgba(212, 175, 55, 0.5);
-}
-
-.company-profile-btn-download:hover::before {
-  left: 100%;
-}
-
-.company-profile-btn-download svg {
-  transition: transform 0.3s ease;
-  width: 18px;
-  height: 18px;
-}
-
-.company-profile-btn-download:hover svg {
-  transform: translateY(2px);
-}
-
 /* Open in New Tab Button - Outline Style */
 .company-profile-btn-open {
   display: inline-flex;
@@ -3204,7 +3316,6 @@ select.contact-input option  { background: #1a1a1a; }
     gap: 12px;
   }
   
-  .company-profile-btn-download,
   .company-profile-btn-open {
     flex: 1;
     font-size: 11px;
@@ -3273,14 +3384,12 @@ select.contact-input option  { background: #1a1a1a; }
     flex-direction: column;
   }
   
-  .company-profile-btn-download,
   .company-profile-btn-open {
     width: 100%;
     font-size: 11px;
     padding: 10px 20px;
   }
-  
-  .company-profile-btn-download span,
+
   .company-profile-btn-open span {
     display: none;
   }
@@ -3344,7 +3453,6 @@ select.contact-input option  { background: #1a1a1a; }
     gap: 8px;
   }
   
-  .company-profile-btn-download,
   .company-profile-btn-open {
     font-size: 10px;
     padding: 9px 14px;
